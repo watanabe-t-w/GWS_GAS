@@ -1,0 +1,153 @@
+========================================
+GWS-GAS 運用ルール / ソース管理手順
+========================================
+----------------------------------------
+0. この README について
+----------------------------------------
+この README は以下の人向けです。
+
+・初めてこの環境を触る
+・PC を再起動した／別 PC で作業する
+・久しぶりに GAS を修正する
+・事故を起こしたくない
+
+最初は必ず「1. 初期設定」から読んでください。
+
+----------------------------------------
+1. 初期設定（最初に必ずやる）
+----------------------------------------
+■ 前提
+・Node.js インストール済み（Windows）
+・clasp インストール済み
+・Google アカウントでログイン可能
+
+■ clasp ログイン（初回 or 再ログイン時）
+  clasp login
+※ ブラウザが開くので Google にログイン
+※ マイドライブのみ許可（共有ドライブは不可）
+
+
+■ プロジェクト構成
+GWS-GAS/
+├─ ABC-dev/        開発用GAS（マイドライブ）
+│   ├─ src/
+│   │   ├─ main.gs
+│   │   ├─ util.gs
+│   │   └─ appsscript.json
+│   └─ .clasp.json    ← dev 用 scriptId
+│
+└─ ABC-prod/       本番用GAS（共有ドライブ）
+    ├─ src/
+    │   ├─ main.gs
+    │   ├─ util.gs
+    │   └─ appsscript.json
+    └─ .clasp.json    ← prod 用 scriptId
+
+
+■ 既存 GAS からソースを取得する場合
+  cd GWS-GAS\ABC-dev
+  clasp clone ＜スクリプトID＞
+
+※ clasp clone 実行時、GAS の構成によっては
+  src フォルダは自動作成されません。
+※ src を使う場合は手動で作成し、
+  .clasp.json に rootDir を設定してください。
+src を使いたい場合（推奨）
+
+1) src フォルダを作る
+mkdir src
+
+2) ファイルを移動
+move *.gs src\
+move *.js src\
+move *.html src\
+move appsscript.json src\
+
+3)  .clasp.json を編集
+{
+  "scriptId": "xxxx",
+  "rootDir": "src"
+}
+
+
+----------------------------------------
+2. 日常の作業手順（重要）
+----------------------------------------
+■ 開発作業（必ず dev）
+  cd GWS-GAS\ABC-dev
+  clasp status
+  clasp push
+※ 本番（prod）では原則 push しない
+
+
+■ dev → prod 反映手順
+1) dev/src の内容を prod/src にコピー
+2) prod 側で内容を確認
+3) prod で clasp push
+  cd GWS-GAS\ABC-prod
+  clasp status
+  clasp push
+
+
+----------------------------------------
+3. やってはいけないこと（事故防止）
+----------------------------------------
+・GWS-GAS 直下で clasp push
+・フォルダを確認せず push
+・prod で直接コード修正
+・dev / prod の .clasp.json を混在させる
+
+
+----------------------------------------
+4. トラブル発生時の復旧手順
+----------------------------------------
+1. 作業を止める（慌てて push しない）
+2. 正しいフォルダか確認（dev / prod）
+3. Git を元に戻す
+   git checkout .
+
+4. 内容を確認
+5. 正しいフォルダで clasp push
+
+※ Git が正、GAS は後追い
+
+
+----------------------------------------
+5. PC 再起動・久しぶり作業時
+----------------------------------------
+1. VS Code を起動
+2. ターミナルを開く
+3. プロジェクトへ移動
+   cd GWS-GAS\ABC-dev
+
+4. 状態確認
+   clasp status
+
+5. 作業開始
+
+
+----------------------------------------
+確認事項（clasp が動かないとき）
+----------------------------------------
+■ Apps Script API の有効化確認（重要）
+
+clasp push / pull / run 実行時に以下のエラーが出た場合：
+
+  User has not enabled the Apps Script API
+
+これは、使用している Google アカウントで
+「Apps Script API」が有効化されていないことが原因です。
+
+【対応手順】
+1. ブラウザで以下を開く（clasp login と同じアカウントで）
+   https://script.google.com/home/usersettings
+
+2. 「Google Apps Script API」を ON（有効）にする
+
+3. 数分待つ（すぐ反映されない場合あり）
+
+4. 再度コマンド実行
+   clasp push
+
+※ この設定は初回のみ必要
+※ アカウントを変えた場合は再設定が必要

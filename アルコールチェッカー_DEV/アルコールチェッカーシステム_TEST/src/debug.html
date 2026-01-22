@@ -1,0 +1,109 @@
+<!DOCTYPE HTML>
+<html lang="ja">
+  <head>
+    <base target="_top">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+    <meta name="description" content="アルコールチェッカーシステム">
+    <title>アルコールチェッカーシステム</title>
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://use.fontawesome.com/releases/v5.3.1/js/all.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-timepicker/1.13.16/jquery.timepicker.min.js"></script>
+    <!-- <script type="module" src="https://unpkg.com/x-frame-bypass"></script> -->
+    <?!= HtmlService.createHtmlOutputFromFile('CSS').getContent(); ?> 
+    <!--<link rel="stylesheet" type="text/css" href="css/common.css" media="screen">-->
+  </head>
+  <body>
+    <div id="menu">
+      <ul id="nav">
+        <li class="li">対面用ページ</a></li>
+        <li class="li">代理確認ページ</a></li>
+        <li class="li-on"><span style="color: #3b7eaa;">Alcohol Checker</span></a></li>
+      </ul>
+    </div>
+    <div id="Content">
+      <form id="form1" action="<?= getAppUrl() ?>" method="post">
+        <article>
+          <div class="title" id="title">
+            <h1>アルコールチェッカーシステム</h1>
+          </div>
+          <div class="body-title" id="sec1">
+            <section>
+              <h2><span id="username" name="username"><?= values1[2] ?></span>&nbsp;の<?= values1[5] ?></h2>
+              <p>投稿日時 : <span id="date" name="date"><?= values1[6] ?></span></p>
+              <input id="useracount" name="useracount" class="form-input" style="white-space:nowrap" type="hidden" value="<?= values1[3] ?>"/>
+              <input id="insertrow" name="insertrow" class="form-input" style="text-align:right;width:80px;" type="hidden" value="<?= row ?>"/>
+              <p>確認者 : <span id="date" name="date"><?= values1[0] ?></span></p>
+              <p>代理確認者 : <span id="date" name="date"><?= values1[16] ?></span></p>
+              <p>確認日時 : <span id="date" name="date"><?= values1[15] ?></span></p>
+              <p>確認方法 : <span id="date" name="date"><?= values1[7] ?></span></p>
+            </section>
+          </div>
+        </article>
+        <article>
+          <div class="body" id="sec1">
+            <section>
+              <div class="seccenter">
+                <div class="contents_main">                    
+                  <div class="contents1">
+                    <h2>顔写真</h2>
+                    <iframe src="<?!=getFileUrl_idpre(values1[13])?>" frameborder="no" is="x-frame-bypass" width="150" height="250" allow="fullscreen"></iframe>
+                    <!-- <iframe src="<?!=getFileUrl_idpre(values1[13])?>" frameborder="no" is="x-frame-bypass" width="150" height="250" allow="fullscreen"></iframe> -->
+                    <!-- <img id="imageh" src="<?!=getFileUrl(values1[13])?>" style="width:150px; height;280px;" border="1" alt="顔写真"> -->
+                  </div>
+                  <div class="contents2">
+                    <h2>Alcohol Checker</h2>
+                    <<iframe src="<?!=getFileUrl_idpre(values1[14])?>" frameborder="no" is="x-frame-bypass" width="150" height="250" allow="fullscreen"></iframe>
+                    <!-- <<iframe src="<?!=getFileUrl_idpre(values1[14])?>" frameborder="no" is="x-frame-bypass" width="150" height="250" allow="fullscreen"></iframe> -->
+                    <!-- <img id="imageh" src="<?!=getFileUrl(values1[13])?>" style="width:150px; height;280px;" border="1" alt="顔写真"> -->
+                  </div>
+                </div>
+              </div>
+              <br>
+              <h2>アルコールチェッカー値</h2>
+              <div class="secleft">
+                <span id="date" name="date"><?= values1[8] ?>&nbsp;mg/L</span>
+              </div>
+            </section>
+          </div>
+        </article>
+        <article>
+          <div class="body" id="sec2">
+            <section>
+              <h2>電話での健康状態、応答確認</h2>
+              <p>電話での健康状態、応答の声の調子等の確認。</p>
+            </section>
+            <div>
+              <p><?= values1[2] ?>&nbsp;&nbsp;tel:<a href='tel:<?= telnum ?>' target="_blank"><?= telnum ?></a></p>
+              <p>Meet:<a href='<?= meeturl ?>' target="_blank" onclick="OnLinkClick();"><?= meeturl ?></a></p>
+            </div>
+            <div class="secleft">
+              <span id="date" name="date"><?= values1[9] ?></span>
+            </div>
+          </div>
+        </article>
+        <article>
+          <div class="body" id="sec3">
+            <section>
+              <h2>酒気帯び有無の確認</h2>
+              <div class="secleft">
+                <span id="date" name="date"><?= values1[10] ?></span>
+              </div>
+            </section>
+          </div>
+        </article>
+        <article>
+          <div class="body" id="sec4">
+            <section>
+              <h2>指示内容</h2>
+              <div class="secleft">
+                <span id="date" name="date"><?= values1[11] ?></span>
+              </div>
+            </section>
+          </div>
+        </article>
+      </form>
+    </div>
+
+  </body>
+</html>

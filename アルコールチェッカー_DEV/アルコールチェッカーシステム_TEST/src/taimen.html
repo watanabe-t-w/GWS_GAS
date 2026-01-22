@@ -1,0 +1,371 @@
+<!DOCTYPE HTML>
+<html lang="ja">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+  <meta name="description" content="(対面用)道路交通法施行規則確認">
+  <title>(対面用)道路交通法施行規則確認</title>
+  <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+  <script src="https://use.fontawesome.com/releases/v5.3.1/js/all.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-timepicker/1.13.16/jquery.timepicker.min.js"></script>
+  <?!= HtmlService.createHtmlOutputFromFile('CSS').getContent(); ?> 
+  <!--<link rel="stylesheet" type="text/css" href="css/common.css" media="screen">-->
+  <script type="text/javascript">
+    const activeacount = <?= activeacount ?>;
+    const kakuninobj = JSON.parse(<?= values1 ?>);
+    const driverobj = JSON.parse(<?= values2 ?>);
+    const shijiobj = JSON.parse(<?= values3 ?>);
+
+    window.onload = function(){
+      //確認者
+      var html_op = "";
+      html_op = "<select id='select1' class='selectpicker' data-live-search='true' width='auto'>";
+      html_op += "<option value=''>確認者を選択してください</option>";
+      for(var i = 0;i<kakuninobj.length;i++){
+        var wk_select = "";
+        if(kakuninobj[i][1] != ""){
+          if (activeacount == kakuninobj[i][1]){
+            wk_select = " selected";
+            //let log = "[activeacount]" + activeacount + ":" + kakuninobj[i][1];
+          }
+          html_op += "<option value='"  + kakuninobj[i][1] + "'" + wk_select + ">" + kakuninobj[i][0] + "</option>";
+        }      
+      }
+      html_op += "</select>";
+      //console.log(log);
+      document.getElementById('kakuninsha').innerHTML = html_op;
+
+      //運転者
+      var html_op = "";
+      html_op = "<select id='select2' class='selectpicker' data-live-search='true' width='auto' onchange='select_change()'>";
+      html_op += "<option value=''>運転者を選択してください</option>";
+      for(var i = 0;i<driverobj.length;i++){
+        if(driverobj[i][1] != ""){
+          //html_op += "<option value='"  + driverobj[i][1] + "'>" + driverobj[i][0] + "</option>";
+          var str = (driverobj[i][0] + "　　　　　").slice(0, 5);
+          if (driverobj[i][3] != ""){
+            str = str + " " + driverobj[i][3];
+            //str = str + " " + driverobj[i][2];
+          }
+          html_op += "<option value='"  + driverobj[i][1] + "'>" + str + "</option>";
+        }      
+      }
+      html_op += "</select>";
+      //console.log(html_op);
+      document.getElementById('driver').innerHTML = html_op;
+
+      //指示内容
+      var html_op = "";
+      html_op = "<select id='select3' class='selectpicker' data-live-search='true' width='auto'>";
+      for(var i = 0;i<shijiobj.length;i++){
+        if(shijiobj[i][1] != ""){
+          html_op += "<option value='"  + shijiobj[i][0] + "'>" + shijiobj[i][1] + "</option>";
+        }      
+      }
+      html_op += "</select>";
+      //console.log(html_op);
+      document.getElementById('shiji').innerHTML = html_op;
+    }      
+  </script>
+</head>
+
+<body>
+  <div id="menu">
+      <ul id="nav">
+        <li class="li-on"><a href="<?= getAppUrl() ?>?page=taimen&row=<?= row ?>"><span style="color: #3b7eaa;">対面用ページ</span></a></li>
+        <li class="li"><a href="<?= getAppUrl() ?>?page=list&row=<?= row ?>">代理確認ページ</a></li>
+        <li class="li"><a href="<?= getAppUrl() ?>?row=<?= row ?>"><span class="li-title">Alcohol Checker</span></a></li>
+      </ul>
+  </div>
+  <!--
+  <ul id="pan">
+    <li><a href="index.html">TOP</a></li>
+    <li>&gt;</li>
+    <li>対面用ページ</li>
+  </ul>
+  </ul>
+  -->
+  <div id="Content">
+    <form id="form1" action="<?= getAppUrl() ?>" method="post">
+      <article>
+        <div class="title" id="title">
+          <h1>(対面用)道路交通法施行規則確認</h1>
+        </div>
+        <div class="body-title" id="sectitle1">
+          <section>
+            <h2>確認者</h2>
+            <div class="secleft" id="kakuninsha" style="margin-bottom: 8px">
+<!--
+              <select id='select1' class='selectpicker' data-live-search='true' width='auto' onchange='select_change()'>
+                <option value=''>確認者を選択してください</option>
+                <option value='1'>〇〇</option>
+                <option value='2'>△△</option>
+                <option value='3'>□□</option>
+              </select>
+-->
+            </div>
+            <div>
+              <input class="form-input" style="text-align:right;width:100px;" type="hidden" id="text1" name="text1" />
+              <input class="form-input" style="text-align:right;width:100px;" type="hidden" id="numval1" name="numval1" />
+            </div>
+          </section>
+        </div>
+      </article>
+      <article>
+        <div class="body" id="sec1">
+          <section>
+            <h2>運転者</h2>
+            <div class="secleft" id="driver" style="margin-bottom: 8px">
+<!--
+              <select id='select2' class='selectpicker' data-live-search='true' width='auto' onchange='select_change()'>
+                <option value=''>運転者を選択してください</option>
+                <option value='1'>〇〇</option>
+                <option value='2'>△△</option>
+                <option value='3'>□□</option>
+              </select>
+-->
+            </div>
+            <div id="driver">
+              <input class="form-input" style="text-align:right;width:100px;" type="hidden" id="text2" name="text2" />
+              <input class="form-input" style="text-align:right;width:100px;" type="hidden" id="numval2" name="numval2" />
+            </div>
+          </section>
+        </div>
+      </article>
+      <article>
+        <div class="body" id="sec2">
+          <section style="margin-bottom: 8px">
+            <h2>車両ナンバー</h2>
+            <div class="secleft">
+              <input class="form-input" style="text-align:right;width:80px;" id="carnum" name="carnum" type="tel" maxlength="4" value="" placeholder="9999" />
+            </div>
+          </section>
+        </div>
+      </article>
+      <article>
+        <div class="body" id="sec3">
+          <section>
+            <h2>アルコールチェッカー値</h2>
+            <p>アルコールチェッカー値を入力してください。</p>
+            <div class="secleft" style="margin-bottom: 8px">
+              <input class="form-input" style="text-align:right;width:80px;" type="number" step="0.01" id="numval" name="numval" value="0.00" placeholder="numval" />&nbsp;mg/L
+            </div>
+          </section>
+        </div>
+      </article>
+      <article>
+        <div class="body" id="sec4">
+          <section>
+            <h2>乗車確認</h2>
+            <div class="secleft">
+              <label><p><input type="radio" class="label-radio" name="radio" id="radio_1" value="乗車前確認">&nbsp;乗車前確認</p></label>
+              <label><p><input type="radio" class="label-radio" name="radio" id="radio_2" value="乗車終了確認">&nbsp;乗車終了確認</p></label>
+              <label><p><input type="radio" class="label-radio" name="radio" id="radio_3" value="乗車途中確認">&nbsp;乗車途中確認</p></label>
+            </div>
+          </section>
+        </div>
+      </article>
+      <article>
+        <div class="body" id="sec5">
+          <section>
+            <h2>対面での健康状態、応答確認</h2>
+            <p>対面での健康状態、応答の声の調子等の確認。</p>
+            <div class="secleft">
+              <label><p><input type="radio" class="label-radio" name="radio1" id="radio1_1" value="OK" checked>&nbsp;OK</p></label>
+              <label><p><input type="radio" class="label-radio" name="radio1" id="radio1_2" value="NG">&nbsp;NG</p></label>
+            </div>
+          </section>
+        </div>
+      </article>
+      <article>
+        <div class="body" id="sec6">
+          <section>
+            <h2>酒気帯び有無の確認</h2>
+            <div class="secleft">
+              <label><p><input type="radio" class="label-radio" name="radio2" id="radio2_1" value="OK" checked>&nbsp;OK</p></label>
+              <label><p><input type="radio" class="label-radio" name="radio2" id="radio2_2" value="NG">&nbsp;NG</p></label>
+            </div>
+          </section>
+        </div>
+      </article>
+      <article>
+        <div class="body" id="sec7">
+          <section>
+            <h2>指示内容</h2>
+            <div class="secleft" id="shiji" style="margin-bottom: 8px">
+<!--              
+              <select id='select3' class='selectpicker' data-live-search='true' width='auto' onchange='select_change()'>
+                <option value=''>指示内容を選択してください</option>
+                <option value='1'>特になし。</option>
+                <option value='2'>顔写真を再投稿してください。</option>
+                <option value='3'>アルコールチェッカー画像を再投稿してください。</option>
+              </select>
+-->              
+            </div>
+            <div>
+              <input class="form-input" style="text-align:right;width:100px;" type="hidden" id="text3" name="text3" />
+            </div>
+          </section>
+        </div>
+<!--
+          <p class="go_top"><a href="#top">Topへ >></a></p>
+-->
+      </article>
+
+      <div>
+        <div class="form-content" align="center">
+          <button type="button" id="button_ok" class="form-Btn">登&nbsp;&nbsp;&nbsp;録</button>
+        </div>
+        <!-- ローディングアイコン -->
+        <div class="loading">
+          <i class="fas fa-spinner fa-5x fa-spin"></i>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    $(function () {
+        //確認画面ボタンクリック時処理
+        $('#button_ok').on('click', function () {
+          let obj1 = document.getElementById('select1');
+          let idx1 = obj1.selectedIndex;
+          let text1  = obj1.options[idx1].text;
+          let value1  = obj1.options[idx1].value;
+          //console.log(`idx =${idx} value =${txt}`);
+          $('#text1').val(text1);
+          $('#numval1').val(value1);
+          if (!value1){
+            fAlert('（対面用）道路交通法施行規則確認', '確認者を選択してください。', '');
+            return;
+          }
+
+          let obj2 = document.getElementById('select2');
+          let idx2 = obj2.selectedIndex;
+          let text2  = obj2.options[idx2].text;
+          let txtJyosha = text2;
+          text2 = text2.substring(0,6);
+          text2 = text2.replace('　','').replace(' ','');
+          let value2  = obj2.options[idx2].value;
+          $('#text2').val(text2);
+          $('#numval2').val(value2);
+          if (!value2){
+            fAlert('（対面用）道路交通法施行規則確認', '運転者を選択してください。', '');
+            return;
+          }
+
+          let elements_c = document.getElementsByName('radio');
+          let len_c = elements_c.length;
+          let checkvalue_c = '';
+          for (let i = 0; i < len_c; i++){
+              if (elements_c.item(i).checked){
+                  checkvalue_c = elements_c.item(i).value;
+              }
+          }
+          if (!checkvalue_c){
+            fAlert('（対面用）道路交通法施行規則確認', '乗車確認を選択してください。', '');
+            return;
+          }
+
+          // 乗車確認区分CHECK    
+          //if (checkvalue_c == "乗車前確認"){
+          //  if (txtJyosha.match(/前済/)){
+          //    fAlert('（対面用）道路交通法施行規則確認', '乗車前確認済みです。', '');
+          //    return;
+          //  }
+          //}
+
+          let obj3 = document.getElementById('select3');
+          let idx3 = obj3.selectedIndex;
+          let text3  = obj3.options[idx3].text;
+          let value3  = obj3.options[idx3].value;
+          $('#text3').val(text3);
+          if (!value3){
+            fAlert('（対面用）道路交通法施行規則確認', '指示内容を選択してください。', '');
+            return;
+          }
+          
+          // ローディングアイコンを表示
+          $('.loading').css('display', 'block');
+
+          const req = {};
+          const params = {};
+          $('#form1').find('input').each(function (index, element) {
+              const key = $(element).attr('name');
+              const val = $(element).val();
+              params[key] = val;
+          });
+
+          let elements = document.getElementsByName('radio');
+          let len = elements.length;
+          let checkvalue = '';
+          for (let i = 0; i < len; i++){
+              if (elements.item(i).checked){
+                  checkvalue = elements.item(i).value;
+              }
+          }
+          const key = 'checkvalue';
+          const val = checkvalue;
+          params[key] = val;
+
+          let elements1 = document.getElementsByName('radio1');
+          let len1 = elements1.length;
+          let checkvalue1 = '';
+          for (let i = 0; i < len1; i++){
+              if (elements1.item(i).checked){
+                  checkvalue1 = elements1.item(i).value;
+              }
+          }
+          const key1 = 'checkvalue1';
+          const val1 = checkvalue1;
+          params[key1] = val1;
+
+          let elements2 = document.getElementsByName('radio2');
+          let len2 = elements2.length;
+          let checkvalue2 = '';
+          for (let i = 0; i < len2; i++){
+              if (elements2.item(i).checked){
+                  checkvalue2 = elements2.item(i).value;
+              }
+          }
+          const key2 = 'checkvalue2';
+          const val2 = checkvalue2;
+          params[key2] = val2;
+
+          req.parameters = params;
+          google.script.run
+          .withSuccessHandler(function(){
+            $('.loading').css('display', 'none');
+            fAlert('（対面用）道路交通法施行規則確認', '成功しました。', '');
+            window.open("<?= getAppUrl() ?>?page=taimen&row=<?= row ?>", '_top');
+            //window.top.close();
+          })
+          .doSubmitAjax_taimen(req);
+        });
+    });
+    //運転者selectbox change 車両ナンバーセット
+    function select_change(){
+      let obj2 = document.getElementById('select2');
+      let idx2 = obj2.selectedIndex;
+      let value2  = obj2.options[idx2].value;
+      //for(var i = 0;i<driverobj.length;i++){
+      //  if (driverobj[i][1] == value2){
+      //    $('#carnum').val(driverobj[i][2]);
+      //    break;
+      //  }
+      //}
+      //for(var i = 0;i<driverobj.length;i++){
+      for (var i = driverobj.length - 1; i >= 0; i--) { 
+        if (driverobj[i][1] == value2){
+          $('#carnum').val(driverobj[i][2]);
+          break;
+        }
+      }
+    };
+  </script>
+
+  <?!= HtmlService.createHtmlOutputFromFile('alert').getContent(); ?>
+
+</body>
+</html>

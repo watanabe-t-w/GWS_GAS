@@ -1,0 +1,43 @@
+<!DOCTYPE HTML>
+<html lang="ja">
+  <head>
+    <base target="_top">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+    <meta name="description" content="アルコールチェッカーシステム">
+    <title>アルコールチェッカーシステム</title>
+    <?!= HtmlService.createHtmlOutputFromFile('CSS').getContent(); ?> 
+    <!--<link rel="stylesheet" type="text/css" href="css/common.css" media="screen">-->
+  </head>
+  <body>
+    <div id="menu">
+        <ul id="nav">
+          <li class="li"><a href="<?= getAppUrl() ?>?page=taimen&row=<?= row ?>">対面用ページ</a></li>
+          <li class="li"><a href="<?= getAppUrl() ?>?page=list&row=<?= row ?>">代理確認ページ</a></li>
+          <li class="li-on"><a href="<?= getAppUrl() ?>?row=<?= row ?>"><span style="color: #3b7eaa;">Alcohol Checker</span></a></li>
+        </ul>
+    </div>
+    <!--
+    <ul id="pan">
+      <li><a href="index.html">TOP</a></li>
+      <li>&gt;</li>
+      <li>アルコールチェッカー</li>
+    </ul>
+    </ul>
+    -->
+    <div id="Content">
+      <form id="form1" action="<?= getAppUrl() ?>" method="post">
+        <article>
+          <div class="title" id="title">
+            <h1>アルコールチェッカーシステム</h1>
+          </div>
+          <div class="body-title" id="sectitle1" style="text-align: center;">
+            <section>
+              <h2><br><?= msg ?><br></h2>
+            </section>
+          </div>
+        </article>
+      </form>
+    </div>
+  </body>
+</html>

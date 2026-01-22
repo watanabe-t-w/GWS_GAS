@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://ssl.gstatic.com/docs/script/css/add-ons.css">
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://use.fontawesome.com/releases/v5.3.1/js/all.js" defer></script>
+    <style>
+      tittle{
+          background-color:#993366;
+          color:#fff;
+          font-size: 1em;
+          font-weight: bold;
+          display: block;
+          line-height:22px;
+          height:22px;
+          overflow:hidden;
+          text-align: left;
+      }
+
+      h{
+          text-align: left;
+          color: black;
+          font-size: 1em;
+      }
+
+      label {
+          text-align: left;
+          color: black;
+          font-size: 1em;
+          margin-left: 2%;
+      }
+
+      input {
+          text-align: left;
+          font-size: 1em;
+          margin-left: 20%;
+      }
+
+      button {
+          background-color:#a1dae6;
+          text-align: center;
+          font-size: 1.1em;
+          margin-left: 40%;
+      }
+
+      .loading {
+        display: none; /* 通常時は非表示 */
+        z-index: 1;
+        position: fixed;
+        top: 10%;
+        left: 45%;
+        color: gray;
+      }
+
+      .overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+        width: 100%;
+        height: 100vh;
+        z-index: 10;
+      }
+    </style>  
+  </head>
+  <body>
+    <tittle>入力フォームのリンク</tittle>
+    <table style="width:95%;" cellpadding="0" cellspacing="0" align="center">
+      <tr>
+        <td style="width: 50%; text-align: center;"><a href="" onclick="fncOpenSidebar();">依頼情報入力</a></td>
+        <td style="width: 50%; text-align: center;"><a href="" onclick="fncOpenSidebar_progress();">作業進捗</a></td>
+      </tr>
+    </table>
+    <form id="form1" method="post">
+      <!-- 立候補 -->
+      <tittle id="tittle1">立候補する</tittle>
+      <h id="label_h1">立候補したい指示書の行を選択し<br>立候補ボタンをクリックしてください。</h><br>
+      <br>
+      
+      <br>
+      <button class="action" id="button_entry">立候補する</button><br>
+      <br>
+
+      <!-- loading -->
+      <div class="loading">
+        <i class="fas fa-spinner fa-5x fa-spin"></i>
+      </div>
+      <div class="overlay" id="overlay"></div>
+    </form>
+
+    <script>    
+      $(function () {
+          $('#button_entry').on('click', function () {
+              // loading (block)
+              $('.loading').css('display', 'block');
+
+              google.script.run.withSuccessHandler(onSuccess1).withFailureHandler(onFail).doSubmitAjax_entry();
+              function onSuccess1(rtn){
+                if (rtn) {
+                  alert("立候補しました。");
+                }
+
+                // loading (none)
+                $('.loading').css('display', 'none');
+              }
+              function onFail(){
+                alert("立候補エラーです。(doSubmitAjax_entry)");
+
+                // loading (none)
+                $('.loading').css('display', 'none');
+
+                google.script.host.close();
+              }
+
+          });
+
+      });
+
+      function fncOpenSidebar() {
+        $('.overlay').css('display', 'block');
+        google.script.run
+        .withSuccessHandler(function(){
+          //alert('登録しました');
+
+          // overlay (none)
+          $('.overlay').css('display', 'none');
+        })
+        .openSidebar();
+      }
+
+      function fncOpenSidebar_progress() {
+        $('.overlay').css('display', 'block');
+        google.script.run
+        .withSuccessHandler(function(){
+          //alert('登録しました');
+
+          // overlay (none)
+          $('.overlay').css('display', 'none');
+        })
+        .openSidebar_progress();
+      }
+    </script>
+  </body>
+</html>

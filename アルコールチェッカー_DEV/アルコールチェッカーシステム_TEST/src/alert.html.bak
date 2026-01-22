@@ -1,0 +1,52 @@
+<div id="div_overlay" class="modal__overlay" aria-label="Close modal"></div>
+
+<div id="div_alert">
+  <div id="alert_title">タイトル</div>
+  <div id="alert_body">本文</div>
+  <div class="alert_btn" id="alert_ok">
+    <button onClick="javascript:document.getElementById('div_overlay').style.display = 'none';document.getElementById('div_alert').style.display = 'none';"><span style="font-size: 18px">O K</span></button>
+  </div>
+  <div class="alert_btn" id="alert_confirm">
+    <button id="btn_confirm_ok">はい</button>　
+    <button onClick="javascript:document.getElementById('div_overlay').style.display = 'none';document.getElementById('div_alert').style.display = 'none';">いいえ</button>
+  </div>
+</div>
+<script>
+  //alert関数の代わり
+  //title -> ダイアログタイトル
+  //msg -> ダイアログ本文
+  //script -> 空白だと、OKボタンのみのダイアログになる。文字列を入れると、Confirmダイアログになる。呼び出したい関数を書くと良い。例："javascript:window.open('https://www.google.com/');"
+  function fAlert(title,msg,script){
+    let t = document.getElementById("alert_title");
+    t.innerHTML = title;
+    let m = document.getElementById("alert_body");
+    m.innerHTML = msg;
+    let b = document.getElementById("btn_confirm_ok");
+    b.setAttribute("onClick", "javascript:document.getElementById('div_overlay').style.display = 'none';document.getElementById('div_alert').style.display = 'none';"+script);
+
+    //scriptが空ならOK、マクロ文字列が入っていればConfirmにする
+    if (script == ""){
+      document.getElementById('alert_ok').style.display = 'block';
+      document.getElementById('alert_confirm').style.display = 'none';
+    }else{
+      document.getElementById('alert_ok').style.display = 'none';
+      document.getElementById('alert_confirm').style.display = 'block';
+    }
+    document.getElementById('div_overlay').style.display = 'block';
+    document.getElementById('div_alert').style.display = 'block';
+
+    //横幅の半分引いて中央へ
+    let w = document.getElementById('div_alert').clientWidth / 2;
+    document.getElementById('div_alert').style.marginLeft = "-"+w+"px";
+  }
+  function fncConsoleLog(msg){
+    console.log(msg);
+  }
+
+  //そのエレメントが指定のクラスを持っているかどうか
+  function hasClass( elem, klass ) {
+     return (" " + elem.className + " " ).indexOf( " "+klass+" " ) > -1;
+  }
+
+</script>
+
